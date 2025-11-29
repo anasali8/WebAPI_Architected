@@ -33,6 +33,8 @@ namespace Lab1
             //builder.Services.AddAutoMapper(typeof(DomainProfile));
             builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
+
+
             // inject repositories and services here
             builder.Services.AddScoped<IUnitOfWork , UnitOfWork>();
             builder.Services.AddScoped<IStudentRepository, StudentRepository>();
