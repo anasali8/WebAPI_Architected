@@ -1,10 +1,12 @@
 using Lab1.API.Mapping;
 using Lab1.Core.Interfaces;
+using Lab1.Core.Models;
 using Lab1.Infrastructure.Data;
 using Lab1.Infrastructure.Repository;
 using Lab1.Infrastructure.UnitOfWork;
 using Lab1.Services.Implementations;
 using Lab1.Services.Interfaces;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 namespace Lab1
@@ -23,9 +25,11 @@ namespace Lab1
             builder.Services.AddSwaggerGen();
             // Configure and register AutoMapper
 
-            builder.Services.AddDbContext<AppDbContext>(options =>
-                options.UseLazyLoadingProxies().UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddDbContext<AppDbContext>(o => o.UseLazyLoadingProxies().UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+            builder.Services.AddIdentity<Users, IdentityRole>()
+                .AddEntityFrameworkStores<AppDbContext>()
+                .AddDefaultTokenProviders();
             //builder.Services.AddAutoMapper(typeof(DomainProfile));
             builder.Services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
