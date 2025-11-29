@@ -37,6 +37,8 @@ namespace Lab1.API.Mapping
                     dest.CourseName = src.Course?.Course_Name;
                 }).ReverseMap();
             CreateMap<StudentCourses, AddStudentsCoursesDTOs>().ReverseMap();
+
+
         }
 
     }
